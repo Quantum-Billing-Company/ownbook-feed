@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "updated": "2026-12-28",
+  "feeds": [
+    {
+      "url": "https://faceprintlab.com/feed",
+      "site": "https://faceprintlab.com",
+      "title": "Face Print Lab",
+      "description": "A personal social site you can visit through your AI assistant."
+    }
+  ]
+}

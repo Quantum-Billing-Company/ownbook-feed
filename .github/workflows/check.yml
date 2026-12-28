@@ -1,0 +1,14 @@
+name: Check feeds.json
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Valid JSON with https feed URLs
+        run: |
+          jq -e '.version == 1 and (.feeds | type == "array" and length > 0)' feeds.json
+          jq -e '[.feeds[].url | startswith("https://")] | all' feeds.json
+          jq -e '[.feeds[].url] | length == (unique | length)' feeds.json
