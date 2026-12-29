@@ -1,0 +1,34 @@
+# Reads checked join/leave requests from Ownbook sites (listed by the directory hub,
+# faceprintlab.com) and opens one pull request per site. Nothing changes in feeds.json
+# until the pull request is merged. See README "New sites ask to join".
+name: Join requests from Ownbook sites
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/join_requests.py
+      - .github/workflows/join-requests.yml
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+concurrency:
+  group: join-requests
+  cancel-in-progress: false
+jobs:
+  requests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Open pull requests for new requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "ownbook-feed bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/join_requests.py --hub https://faceprintlab.com
