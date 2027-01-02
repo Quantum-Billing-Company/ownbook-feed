@@ -1,12 +1,18 @@
 {
   "version": 1,
-  "updated": "2026-12-28",
+  "updated": "2027-01-02",
   "feeds": [
     {
       "url": "https://faceprintlab.com/feed",
       "site": "https://faceprintlab.com",
       "title": "Face Print Lab",
       "description": "A personal social site you can visit through your AI assistant."
+    },
+    {
+      "url": "https://general-opinion.sa/feed",
+      "site": "https://general-opinion.sa",
+      "title": "الرأي العام",
+      "description": "«الرأي العام» صحيفة إلكترونية سعودية تصدر باللغة العربية، وتتابع أخبار المملكة وما يشغل الرأي العام فيها. ننشر الأخبار المحلية والاقتصادية والرياضية والتقنية والثقافية، وأبرز الأحداث العربية والدولية،"
     }
   ]
 }
